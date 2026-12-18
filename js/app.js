@@ -160,7 +160,9 @@ function setupRoleSubscriptions() {
 function bindGlobalEvents() {
   $('googleSignInBtn')?.addEventListener('click', handleGoogleSignIn);
   $('heroGoogleSignInBtn')?.addEventListener('click', handleGoogleSignIn);
+  $('drawerSignInBtn')?.addEventListener('click', handleGoogleSignIn);
   $('signOutBtn')?.addEventListener('click', handleSignOut);
+  $('drawerSignOutBtn')?.addEventListener('click', handleSignOut);
   $('goToDevicesQuickBtn')?.addEventListener('click', () => navigateTo('devices'));
 
   // Language switcher

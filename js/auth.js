@@ -74,6 +74,8 @@ export function updateRoleUI() {
 
   $('googleSignInBtn')?.classList.toggle('hidden', isAuthed);
   $('userChip')?.classList.toggle('hidden', !isAuthed);
+  $('drawerSignInBtn')?.classList.toggle('hidden', isAuthed);
+  $('drawerUserCard')?.classList.toggle('hidden', !isAuthed);
   $('guestHero')?.classList.toggle('hidden', isAuthed);
   $('authedHomeSection')?.classList.toggle('hidden', !isAuthed);
 
@@ -94,6 +96,10 @@ export function updateRoleUI() {
     if ($('userAvatar')) $('userAvatar').src = state.user.photoURL || './ic_launcher.png';
     if ($('userName')) $('userName').textContent = state.user.displayName || state.user.email;
     if ($('userRoleLabel')) $('userRoleLabel').textContent = roleLabel;
+
+    if ($('drawerUserAvatar')) $('drawerUserAvatar').src = state.user.photoURL || './ic_launcher.png';
+    if ($('drawerUserName')) $('drawerUserName').textContent = state.user.displayName || state.user.email;
+    if ($('drawerUserRole')) $('drawerUserRole').textContent = roleLabel;
 
     if ($('homeUserAvatar')) $('homeUserAvatar').src = state.user.photoURL || './ic_launcher.png';
     if ($('homeUserName')) $('homeUserName').textContent = state.user.displayName || 'Người dùng Google';
