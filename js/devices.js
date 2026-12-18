@@ -23,6 +23,9 @@ import { isAdminOrOwner } from './auth.js';
 import { resolveSocName } from './socLookup.js';
 
 let inboxUnsubscribe = null;
+const CHAT_RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
+const CHAT_MAX_MESSAGES = 50;
+let isCleaningChat = false;
 
 export function isDeviceActive(device) {
   if (!device || device.isActive !== true) return false;
@@ -379,6 +382,40 @@ export async function executePermanentDelete() {
 
 // ---------- Per-Device Private Messaging Inbox ----------
 
+// CHỈ dọn tin nhắn chat riêng giữa người dùng và Admin (> 30 ngày hoặc quá 50 tin)
+async function cleanupDeviceChatOnly(deviceId, docs) {
+  if (!isAdminOrOwner() || !deviceId || !Array.isArray(docs) || !docs.length || isCleaningChat) return;
+
+  const cutoffTime = Date.now() - CHAT_RETENTION_MS;
+  const idsToDelete = [];
+
+  docs.forEach((docSnap, index) => {
+    const data = docSnap.data();
+    const msgTime = toMillis(data.createdAt);
+    const isOlderThan30Days = msgTime > 0 && msgTime < cutoffTime;
+    const isOverMaxCount = index < docs.length - CHAT_MAX_MESSAGES;
+
+    if (isOlderThan30Days || isOverMaxCount) {
+      idsToDelete.push(docSnap.id);
+    }
+  });
+
+  if (!idsToDelete.length) return;
+
+  isCleaningChat = true;
+  try {
+    await Promise.all(
+      idsToDelete.map((msgId) =>
+        deleteDoc(doc(db, 'device_messages', deviceId, 'messages', msgId))
+      )
+    );
+  } catch (err) {
+    console.warn('Không thể dọn tin nhắn cũ:', err);
+  } finally {
+    isCleaningChat = false;
+  }
+}
+
 function stopInboxListener() {
   if (inboxUnsubscribe) {
     try { inboxUnsubscribe(); } catch (_) {}
@@ -404,6 +441,10 @@ function subscribeDeviceInbox(deviceId) {
         listEl.innerHTML = '<div class="section-sub">Chưa có tin nhắn nào. Hãy gửi tin nhắn đầu tiên cho thiết bị này.</div>';
         return;
       }
+
+      // Tự động dọn tin nhắn chat riêng quá 30 ngày / quá 50 tin
+      cleanupDeviceChatOnly(deviceId, snap.docs);
+
       listEl.innerHTML = snap.docs
         .map((d) => {
           const msg = d.data();
