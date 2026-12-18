@@ -295,14 +295,20 @@
         <div style="margin-bottom:18px;">
           <span class="badge badge-gradient" style="margin-bottom:8px;">👑 Chỉ dành cho Owner</span>
           <h2 class="section-title">Quản lý danh sách Quản trị viên</h2>
-          <p class="section-sub">Thêm hoặc thu hồi quyền Admin trong collection <span class="mono">admins/{email}</span>.</p>
+          <p class="section-sub">Tìm kiếm tài khoản theo email hoặc nhập Gmail mới để thêm/thu hồi quyền Admin trong <span class="mono">admins/{email}</span>.</p>
         </div>
 
-        <form id="addAdminForm" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;">
-          <input type="email" id="newAdminEmailInput" class="input-glass" style="flex:1;min-width:240px;" placeholder="Nhập Gmail quản trị viên mới..." required />
-          <button type="submit" class="btn btn-primary">➕ Thêm Admin</button>
+        <form id="addAdminForm" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+          <input type="email" id="newAdminEmailInput" class="input-glass" style="flex:1;min-width:240px;" placeholder="Tìm kiếm email hoặc nhập Gmail quản trị viên mới..." autocomplete="off" required />
+          <button type="submit" class="btn btn-primary" id="addAdminSubmitBtn">➕ Thêm Admin</button>
         </form>
 
+        <div id="adminSearchResults" class="hidden" style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px;"></div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+          <h3 style="font-size:0.92rem;font-weight:700;color:var(--text-secondary);">Danh sách Admin hiện tại</h3>
+          <span class="badge badge-purple" id="adminsCountBadge">0 Admin</span>
+        </div>
         <div id="adminsList" style="display:flex;flex-direction:column;gap:10px;"></div>
       </div>
     </section>
