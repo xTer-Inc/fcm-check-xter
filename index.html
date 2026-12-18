@@ -56,6 +56,20 @@
         <span>💜</span> <span data-i18n="donate">Ủng hộ</span>
       </button>
     </nav>
+
+    <div class="drawer-footer">
+      <div class="drawer-user-card hidden" id="drawerUserCard">
+        <img id="drawerUserAvatar" class="avatar-img" src="./ic_launcher.png" alt="Avatar" />
+        <div style="min-width:0;flex:1;">
+          <div id="drawerUserName" style="font-size:0.86rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Người dùng</div>
+          <div id="drawerUserRole" style="font-size:0.74rem;color:#c4b5fd;">Thành viên</div>
+        </div>
+        <button type="button" class="btn btn-glass btn-sm" id="drawerSignOutBtn">Thoát</button>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" id="drawerSignInBtn" style="width:100%;">
+        <span data-i18n="loginGoogle">Đăng nhập Google</span>
+      </button>
+    </div>
   </aside>
 
   <div class="app-shell">
@@ -72,13 +86,10 @@
 
         <a class="brand-link" href="#home" data-route="home" title="Trang chủ FCM xTer">
           <img src="./ic_launcher.png" alt="FCM xTer Logo" class="app-squircle-icon" />
-          <div class="brand-text">
-            <span class="brand-title">
-              FCM xTer
-              <span class="badge badge-purple skeleton-pill" id="headerAppVersion">...</span>
-            </span>
-            <span class="brand-sub">Cloud Device &amp; OTA Console</span>
-          </div>
+          <span class="brand-title">
+            <span class="brand-name">FCM xTer</span>
+            <span class="version-pill skeleton-pill" id="headerAppVersion">...</span>
+          </span>
         </a>
 
         <nav class="header-nav" aria-label="Điều hướng chính">
