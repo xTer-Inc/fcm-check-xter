@@ -1,6 +1,6 @@
 /* Layout Container */
 .app-shell {
-  max-width: 1280px;
+  max-width: 1380px;
   margin: 0 auto;
   padding: 16px 18px 64px;
 }
@@ -13,7 +13,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  flex-wrap: nowrap;
+  gap: 12px;
+  min-height: 58px;
   padding: 10px 14px;
   margin-bottom: 20px;
   background: rgba(12, 17, 38, 0.78);
@@ -27,17 +29,19 @@
 .header-left {
   display: flex;
   align-items: center;
-  gap: 10px;
+  flex-wrap: nowrap;
+  gap: 12px;
   min-width: 0;
+  flex: 1 1 auto;
 }
 
 .hamburger-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
   border: 1px solid var(--edge-light);
   background: rgba(255, 255, 255, 0.06);
   color: var(--text-primary);
@@ -57,16 +61,18 @@
 .brand-link {
   display: flex;
   align-items: center;
-  gap: 10px;
+  flex-wrap: nowrap;
+  gap: 9px;
   text-decoration: none;
   color: var(--text-primary);
   cursor: pointer;
   min-width: 0;
+  flex-shrink: 0;
 }
 
 .app-squircle-icon {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: 22%;
   object-fit: cover;
   border: 1px solid rgba(255, 255, 255, 0.22);
@@ -79,42 +85,63 @@
   transform: scale(1.06) rotate(-2deg);
 }
 
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
 .brand-title {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 7px;
   font-size: 1rem;
   font-weight: 700;
   letter-spacing: -0.02em;
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  line-height: 1;
   white-space: nowrap;
 }
 
-.brand-sub {
-  font-size: 0.72rem;
-  color: var(--text-secondary);
+.brand-name {
+  line-height: 1;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+}
+
+.version-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(139, 92, 246, 0.22);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ddd6fe;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .header-nav {
   display: flex;
   align-items: center;
+  flex-wrap: nowrap;
   gap: 6px;
-  flex-wrap: wrap;
+  min-width: 0;
 }
 
 .header-actions {
   display: flex;
   align-items: center;
+  flex-wrap: nowrap;
   gap: 8px;
   flex-shrink: 0;
+}
+
+.header-actions > .btn {
+  height: 36px;
+  padding: 0 13px;
+  line-height: 1;
 }
 
 /* Slide-Out Hamburger Navigation Drawer */
@@ -172,6 +199,8 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  flex: 1;
+  overflow-y: auto;
 }
 
 .drawer-nav .nav-pill {
@@ -179,6 +208,21 @@
   justify-content: flex-start;
   padding: 11px 14px;
   font-size: 0.92rem;
+}
+
+.drawer-footer {
+  padding-top: 12px;
+  border-top: 1px solid var(--edge-light);
+}
+
+.drawer-user-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--edge-light);
 }
 
 /* Grids */
@@ -223,6 +267,12 @@
 }
 
 /* Responsive Breakpoints */
+@media (min-width: 1081px) {
+  .hamburger-btn {
+    display: none;
+  }
+}
+
 @media (max-width: 1080px) {
   .header-nav {
     display: none;
@@ -240,33 +290,72 @@
 
 @media (max-width: 640px) {
   .app-shell {
-    padding: 10px 10px 54px;
+    padding: 8px 8px 54px;
   }
   .top-header {
     top: 8px;
-    padding: 8px 10px;
+    min-height: 48px;
+    padding: 7px 10px;
     gap: 6px;
     border-radius: 18px;
+    overflow: hidden;
   }
-  .brand-sub {
-    display: none;
+  .header-left {
+    gap: 6px;
+  }
+  .hamburger-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+  }
+  .brand-link {
+    gap: 6px;
   }
   .app-squircle-icon {
-    width: 34px;
-    height: 34px;
+    width: 28px;
+    height: 28px;
   }
   .brand-title {
-    font-size: 0.92rem;
+    gap: 5px;
+    font-size: 0.86rem;
+  }
+  .version-pill {
+    height: 21px;
+    padding: 0 7px;
+    font-size: 0.66rem;
   }
   .header-actions {
-    gap: 6px;
+    gap: 5px;
   }
-  .user-chip-info {
-    display: none;
+  .bell-btn {
+    width: 30px;
+    height: 30px;
+  }
+  .lang-switch {
+    height: 30px;
+    padding: 2px;
+  }
+  .lang-opt {
+    height: 24px;
+    padding: 0 6px;
+    font-size: 0.68rem;
   }
   .user-chip {
-    padding: 3px 6px 3px 4px;
-    gap: 6px;
+    height: 30px;
+    padding: 2px;
+    gap: 0;
+  }
+  .user-chip .avatar-img {
+    width: 24px;
+    height: 24px;
+  }
+  .user-chip-info,
+  #signOutBtn {
+    display: none;
+  }
+  #googleSignInBtn {
+    height: 30px;
+    padding: 0 9px;
   }
   .hide-mobile {
     display: none !important;

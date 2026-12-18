@@ -18,24 +18,27 @@
 .nav-pill {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 8px 13px;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
   border-radius: var(--radius-pill);
   border: 1px solid transparent;
   background: rgba(255, 255, 255, 0.05);
   color: var(--text-secondary);
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 500;
+  line-height: 1;
   cursor: pointer;
   transition: all 0.22s var(--spring);
   font-family: inherit;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .nav-pill:hover {
   background: rgba(255, 255, 255, 0.1);
   color: var(--text-primary);
-  transform: translateY(-1px);
 }
 
 .nav-pill.active {
@@ -48,6 +51,9 @@
 /* Bell Icon & Language Switcher */
 .bell-wrap {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
 }
 
 .bell-btn {
@@ -62,12 +68,12 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s var(--spring);
+  flex-shrink: 0;
+  transition: background 0.2s ease;
 }
 
 .bell-btn:hover {
   background: rgba(255, 255, 255, 0.14);
-  transform: translateY(-1px);
 }
 
 .bell-badge {
@@ -110,22 +116,30 @@
 .lang-switch {
   display: inline-flex;
   align-items: center;
-  padding: 2px;
+  height: 36px;
+  padding: 3px;
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid var(--edge-light);
+  flex-shrink: 0;
 }
 
 .lang-opt {
-  padding: 4px 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 9px;
   border-radius: var(--radius-pill);
   border: none;
   background: transparent;
   color: var(--text-secondary);
   font-size: 0.72rem;
   font-weight: 700;
+  line-height: 1;
   cursor: pointer;
   font-family: inherit;
+  white-space: nowrap;
   transition: all 0.2s ease;
 }
 
@@ -337,13 +351,21 @@
 
 /* User Profile Pill */
 .user-chip {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 4px 10px 4px 5px;
+  height: 36px;
+  padding: 3px 4px 3px 4px;
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid var(--edge-light);
+  flex-shrink: 0;
+}
+
+.user-chip .btn-sm {
+  height: 28px;
+  padding: 0 10px;
+  line-height: 1;
 }
 
 .avatar-img {
