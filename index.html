@@ -10,7 +10,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
 </head>
 <body>
   <!-- Ambient Aurora Background -->
@@ -20,47 +22,119 @@
     <div class="aurora-blob aurora-blob-3"></div>
   </div>
 
+  <!-- Slide-Out Liquid Glass Navigation Drawer -->
+  <div class="nav-drawer-backdrop" id="navDrawerBackdrop"></div>
+  <aside class="nav-drawer" id="navDrawer" aria-label="Menu điều hướng">
+    <div class="drawer-header">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img src="./ic_launcher.png" alt="FCM xTer" class="app-squircle-icon" style="width:34px;height:34px;" />
+        <div>
+          <div style="font-weight:700;font-size:0.95rem;">FCM xTer</div>
+          <div style="font-size:0.72rem;color:var(--text-secondary);">Cloud Console</div>
+        </div>
+      </div>
+      <button type="button" class="btn btn-glass btn-icon" id="closeDrawerBtn" aria-label="Đóng menu">✕</button>
+    </div>
+
+    <nav class="drawer-nav">
+      <button type="button" class="nav-pill active" data-route="home">
+        <span>🏠</span> <span data-i18n="home">Trang chủ</span>
+      </button>
+      <button type="button" class="nav-pill hidden" data-route="devices" data-role="admin">
+        <span>📱</span> <span data-i18n="devices">Thiết bị</span>
+      </button>
+      <button type="button" class="nav-pill hidden" data-route="approvals" data-role="admin">
+        <span>⏳</span> <span data-i18n="approvals">Phê duyệt</span> <span class="badge badge-amber hidden" data-pending-badge>0</span>
+      </button>
+      <button type="button" class="nav-pill hidden" data-route="ota" data-role="admin">
+        <span>🚀</span> <span data-i18n="ota">Cập nhật OTA</span>
+      </button>
+      <button type="button" class="nav-pill hidden" data-route="admins" data-role="owner">
+        <span>🛡️</span> <span data-i18n="admins">Quản trị viên</span>
+      </button>
+      <button type="button" class="nav-pill" id="drawerDonateBtn">
+        <span>💜</span> <span data-i18n="donate">Ủng hộ</span>
+      </button>
+    </nav>
+  </aside>
+
   <div class="app-shell">
     <!-- Top Liquid Glass Header -->
     <header class="top-header">
-      <div class="brand-group">
-        <a class="brand-link" id="brandHomeBtn" href="#home" title="Trang chủ FCM xTer">
+      <div class="header-left">
+        <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Mở menu điều hướng">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <a class="brand-link" href="#home" data-route="home" title="Trang chủ FCM xTer">
           <img src="./ic_launcher.png" alt="FCM xTer Logo" class="app-squircle-icon" />
           <div class="brand-text">
             <span class="brand-title">
               FCM xTer
-              <span class="badge badge-purple" id="headerAppVersion">v1.2.24</span>
+              <span class="badge badge-purple skeleton-pill" id="headerAppVersion">...</span>
             </span>
             <span class="brand-sub">Cloud Device &amp; OTA Console</span>
           </div>
         </a>
 
         <nav class="header-nav" aria-label="Điều hướng chính">
-          <button type="button" class="nav-pill active" data-tab="home" id="navHomeBtn">
-            <span>🏠</span> Trang chủ
+          <button type="button" class="nav-pill active" data-route="home" id="navHomeBtn">
+            <span>🏠</span> <span data-i18n="home">Trang chủ</span>
           </button>
-          <button type="button" class="nav-pill hidden" data-tab="devices" id="navDevicesBtn">
-            <span>📱</span> Thiết bị <span class="badge badge-amber hidden" id="pendingCountBadge">0</span>
+          <button type="button" class="nav-pill hidden" data-route="devices" data-role="admin" id="navDevicesBtn">
+            <span>📱</span> <span data-i18n="devices">Thiết bị</span>
           </button>
-          <button type="button" class="nav-pill hidden" data-tab="ota" id="navOtaBtn">
-            <span>🚀</span> Cập nhật OTA
+          <button type="button" class="nav-pill hidden" data-route="approvals" data-role="admin" id="navApprovalsBtn">
+            <span>⏳</span> <span data-i18n="approvals">Phê duyệt</span> <span class="badge badge-amber hidden" data-pending-badge>0</span>
           </button>
-          <button type="button" class="nav-pill hidden" data-tab="admins" id="navAdminsBtn">
-            <span>🛡️</span> Quản trị viên
+          <button type="button" class="nav-pill hidden" data-route="ota" data-role="admin" id="navOtaBtn">
+            <span>🚀</span> <span data-i18n="ota">Cập nhật OTA</span>
+          </button>
+          <button type="button" class="nav-pill hidden" data-route="admins" data-role="owner" id="navAdminsBtn">
+            <span>🛡️</span> <span data-i18n="admins">Quản trị viên</span>
           </button>
         </nav>
       </div>
 
       <div class="header-actions">
-        <button type="button" class="btn btn-glass btn-sm" id="openDonateBtn">
-          <span>💜</span> Ủng hộ
+        <!-- Bell Icon immediately to the LEFT of language switcher -->
+        <div class="bell-wrap">
+          <button type="button" class="bell-btn" id="bellBtn" aria-label="Thông báo chung">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="bell-badge hidden" id="bellBadge">0</span>
+          </button>
+
+          <div class="notif-popover hidden" id="notifPopover">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+              <strong style="font-size:0.9rem;">🔔 Thông báo chung</strong>
+              <button type="button" class="btn btn-glass btn-sm" id="markNotifsReadBtn" style="padding:3px 9px;font-size:0.72rem;">Đã đọc</button>
+            </div>
+            <div id="notifPopoverList"></div>
+          </div>
+        </div>
+
+        <!-- Language Switcher (VI / EN) -->
+        <div class="lang-switch" role="group" aria-label="Ngôn ngữ">
+          <button type="button" class="lang-opt active" data-lang="vi">VI</button>
+          <button type="button" class="lang-opt" data-lang="en">EN</button>
+        </div>
+
+        <button type="button" class="btn btn-glass btn-sm hide-mobile" id="openDonateBtn">
+          <span>💜</span> <span data-i18n="donate">Ủng hộ</span>
         </button>
 
         <button type="button" class="btn btn-primary btn-sm" id="googleSignInBtn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"/>
           </svg>
-          Đăng nhập Google
+          <span class="hide-mobile" data-i18n="loginGoogle">Đăng nhập Google</span>
         </button>
 
         <div class="user-chip hidden" id="userChip">
@@ -81,10 +155,10 @@
         <div class="update-banner-left">
           <div class="update-banner-badges">
             <span class="badge badge-gradient">✨ Cập nhật mới</span>
-            <span class="badge badge-purple mono" id="bannerVersionBadge">v1.2.23</span>
+            <span class="badge badge-purple mono" id="bannerVersionBadge">...</span>
             <span class="badge badge-red hidden" id="bannerForceBadge">⚠️ Bắt buộc cập nhật</span>
           </div>
-          <p class="update-banner-msg" id="bannerMessage">Đã có phiên bản mới của FCM xTer.</p>
+          <p class="update-banner-msg" id="bannerMessage">...</p>
         </div>
         <div class="update-banner-actions">
           <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="bannerDownloadBtn">
@@ -117,8 +191,8 @@
           </div>
         </div>
         <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
-          <img src="./ic_launcher.png" alt="FCM xTer" class="app-squircle-icon" style="width:104px;height:104px;box-shadow:0 18px 44px rgba(139,92,246,0.45);" />
-          <span class="badge badge-gray mono" id="heroLatestVersionChip">Đang kiểm tra phiên bản...</span>
+          <img src="./ic_launcher.png" alt="FCM xTer" class="app-squircle-icon" style="width:100px;height:100px;box-shadow:0 18px 44px rgba(139,92,246,0.45);" />
+          <span class="badge badge-gray mono" id="heroLatestVersionChip">...</span>
         </div>
       </section>
 
@@ -129,9 +203,9 @@
           <div class="glass-card card-pad">
             <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
               <img id="homeUserAvatar" class="avatar-img avatar-lg" src="./ic_launcher.png" alt="User Avatar" />
-              <div>
+              <div style="min-width:0;">
                 <h2 class="section-title" id="homeUserName">—</h2>
-                <p class="section-sub" id="homeUserEmail">—</p>
+                <p class="section-sub" id="homeUserEmail" style="word-break:break-all;">—</p>
                 <div style="margin-top:6px;display:flex;gap:8px;flex-wrap:wrap;">
                   <span class="badge badge-purple" id="homeUserRoleBadge">Thành viên</span>
                   <span class="badge badge-gray" id="homeDeviceCountBadge">0 thiết bị</span>
@@ -140,7 +214,7 @@
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
               <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm hidden" id="homeDownloadApkBtn">
-                ⬇️ Tải APK mới nhất (<span id="homeLatestVerLabel"></span>)
+                ⬇️ Tải APK mới nhất (<span id="homeLatestVerLabel">...</span>)
               </a>
               <button type="button" class="btn btn-glass btn-sm hidden" id="goToDevicesQuickBtn">
                 📱 Mở bảng thiết bị
@@ -150,7 +224,7 @@
 
           <!-- Donate / Support Card -->
           <div class="glass-card card-pad" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
-            <div style="flex:1;min-width:200px;">
+            <div style="flex:1;min-width:190px;">
               <span class="badge badge-purple" style="margin-bottom:8px;">💜 Ủng hộ phát triển</span>
               <h2 class="section-title">Tiếp sức cho FCM xTer</h2>
               <p class="section-sub" style="margin-bottom:14px;">
@@ -160,7 +234,7 @@
                 Xem mã QR ủng hộ
               </button>
             </div>
-            <img src="./qr_bank.png" alt="VietQR MB Bank" style="width:92px;height:92px;object-fit:cover;border-radius:14px;border:1px solid var(--edge-light-strong);cursor:pointer;" id="homeQrThumb" />
+            <img src="./qr_bank.png" alt="VietQR MB Bank" style="width:90px;height:90px;object-fit:cover;border-radius:14px;border:1px solid var(--edge-light-strong);cursor:pointer;" id="homeQrThumb" />
           </div>
         </div>
 
@@ -178,7 +252,7 @@
       </section>
     </main>
 
-    <!-- DEVICES MANAGEMENT VIEW (ADMIN / OWNER) -->
+    <!-- DEVICES & APPROVALS VIEW (OWNER & ADMIN) -->
     <section id="viewDevices" class="hidden">
       <div class="grid-4" style="margin-bottom:18px;">
         <div class="glass-card stat-card">
@@ -235,9 +309,9 @@
       </div>
     </section>
 
-    <!-- REMOTE FORCE UPDATE VIEW (ADMIN / OWNER) -->
+    <!-- REMOTE FORCE UPDATE + GENERAL ANNOUNCEMENTS VIEW (OWNER & ADMIN) -->
     <section id="viewOta" class="hidden">
-      <div class="glass-card card-pad" style="max-width:760px;margin:0 auto;">
+      <div class="glass-card card-pad" style="max-width:820px;margin:0 auto 22px;">
         <div style="margin-bottom:18px;">
           <span class="badge badge-purple" style="margin-bottom:8px;">Firestore: app_config/update</span>
           <h2 class="section-title">Điều khiển cập nhật OTA từ xa</h2>
@@ -246,13 +320,13 @@
 
         <form id="otaForm" class="form-grid">
           <div class="form-field">
-            <label class="form-label" for="otaLatestVersionName">Latest Version Name (vd: 1.2.23)</label>
-            <input type="text" id="otaLatestVersionName" class="input-glass" placeholder="1.2.23" required />
+            <label class="form-label" for="otaLatestVersionName">Latest Version (vd: 1.2.27)</label>
+            <input type="text" id="otaLatestVersionName" class="input-glass" placeholder="1.2.27" required />
           </div>
 
           <div class="form-field">
             <label class="form-label" for="otaLatestVersionCode">Latest Version Code (Số nguyên)</label>
-            <input type="number" id="otaLatestVersionCode" class="input-glass" placeholder="1223" min="1" required />
+            <input type="number" id="otaLatestVersionCode" class="input-glass" placeholder="1227" min="1" required />
           </div>
 
           <div class="form-field">
@@ -272,12 +346,17 @@
           </div>
 
           <div class="form-field full">
-            <label class="form-label" for="otaDownloadUrl">Download URL (Link tải APK)</label>
+            <label class="form-label" for="otaDownloadUrl">APK URL Android 14+ (apkUrlAndroid14 / downloadUrl)</label>
             <input type="url" id="otaDownloadUrl" class="input-glass" placeholder="https://github.com/..." />
           </div>
 
           <div class="form-field full">
-            <label class="form-label" for="otaMessage">Thông báo cập nhật (message)</label>
+            <label class="form-label" for="otaApkUrlLegacy">APK URL Legacy (apkUrlLegacy — tùy chọn)</label>
+            <input type="url" id="otaApkUrlLegacy" class="input-glass" placeholder="https://github.com/..." />
+          </div>
+
+          <div class="form-field full">
+            <label class="form-label" for="otaMessage">Nội dung cập nhật (changelog / message)</label>
             <textarea id="otaMessage" class="input-glass" placeholder="Nhập nội dung tính năng mới hoặc ghi chú bản phát hành..."></textarea>
           </div>
 
@@ -286,6 +365,47 @@
             <button type="submit" class="btn btn-primary" id="saveOtaBtn">💾 Lưu cấu hình OTA</button>
           </div>
         </form>
+      </div>
+
+      <!-- GENERAL ANNOUNCEMENTS SECTION BELOW OTA -->
+      <div class="glass-card card-pad" style="max-width:820px;margin:0 auto;">
+        <div style="margin-bottom:16px;">
+          <span class="badge badge-gradient" style="margin-bottom:8px;">📢 Thông báo chung</span>
+          <h2 class="section-title">Quản lý Thông báo chung (Web &amp; App)</h2>
+          <p class="section-sub">Đăng thông báo hiển thị trên chuông thông báo Web hoặc tab Thông báo chung trong ứng dụng Android.</p>
+        </div>
+
+        <div class="filter-tabs" style="margin-bottom:16px;">
+          <button type="button" class="filter-tab active" data-ann-tab="web">🌐 Thông báo chung trên Web</button>
+          <button type="button" class="filter-tab" data-ann-tab="app">📱 Thông báo chung trong App</button>
+        </div>
+
+        <form id="announcementForm" class="form-grid" style="margin-bottom:18px;">
+          <div class="form-field">
+            <label class="form-label" for="annTitleInput">Tiêu đề thông báo</label>
+            <input type="text" id="annTitleInput" class="input-glass" placeholder="Ví dụ: Bảo trì hệ thống..." required />
+          </div>
+          <div class="form-field">
+            <label class="form-label">Trạng thái hiển thị</label>
+            <label class="toggle-row" style="cursor:pointer;">
+              <span style="font-size:0.86rem;">Bật hiển thị</span>
+              <span class="ios-switch">
+                <input type="checkbox" id="annActiveInput" checked />
+                <span class="ios-slider"></span>
+              </span>
+            </label>
+          </div>
+          <div class="form-field full">
+            <label class="form-label" for="annBodyInput">Nội dung thông báo</label>
+            <textarea id="annBodyInput" class="input-glass" placeholder="Nhập nội dung chi tiết..." required></textarea>
+          </div>
+          <div class="form-field full" style="display:flex;flex-direction:row;justify-content:flex-end;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-glass hidden" id="annCancelEditBtn">Hủy sửa</button>
+            <button type="submit" class="btn btn-primary" id="annSubmitBtn">📢 Đăng thông báo</button>
+          </div>
+        </form>
+
+        <div id="announcementsManageList" style="display:flex;flex-direction:column;gap:10px;"></div>
       </div>
     </section>
 
@@ -299,7 +419,7 @@
         </div>
 
         <form id="addAdminForm" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
-          <input type="email" id="newAdminEmailInput" class="input-glass" style="flex:1;min-width:240px;" placeholder="Tìm kiếm email hoặc nhập Gmail quản trị viên mới..." autocomplete="off" required />
+          <input type="email" id="newAdminEmailInput" class="input-glass" style="flex:1;min-width:220px;" placeholder="Tìm kiếm email hoặc nhập Gmail quản trị viên mới..." autocomplete="off" required />
           <button type="submit" class="btn btn-primary" id="addAdminSubmitBtn">➕ Thêm Admin</button>
         </form>
 
@@ -312,17 +432,22 @@
         <div id="adminsList" style="display:flex;flex-direction:column;gap:10px;"></div>
       </div>
     </section>
+
+    <footer class="app-footer">
+      <span>FCM xTer Cloud Dashboard • <span class="mono" id="footerAppVersion">...</span></span>
+      <span>Powered by Firebase &amp; GitHub Pages</span>
+    </footer>
   </div>
 
-  <!-- DEVICE HARDWARE DETAIL MODAL -->
+  <!-- DEVICE HARDWARE DETAIL + PRIVATE INBOX MODAL -->
   <div class="modal-backdrop" id="deviceModal" aria-hidden="true">
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalDeviceTitle">
       <div class="modal-header">
-        <div style="display:flex;align-items:center;gap:12px;">
+        <div style="display:flex;align-items:center;gap:12px;min-width:0;">
           <img id="modalDeviceAvatar" class="avatar-img" style="width:44px;height:44px;" src="./ic_launcher.png" alt="Avatar" />
-          <div>
-            <h3 class="section-title" id="modalDeviceTitle">Chi tiết thiết bị</h3>
-            <p class="section-sub mono" id="modalDeviceSub">—</p>
+          <div style="min-width:0;">
+            <h3 class="section-title" id="modalDeviceTitle" style="overflow:hidden;text-overflow:ellipsis;">Chi tiết thiết bị</h3>
+            <p class="section-sub mono" id="modalDeviceSub" style="word-break:break-all;">—</p>
           </div>
         </div>
         <button type="button" class="btn btn-glass btn-icon" id="closeDeviceModalBtn" aria-label="Đóng">✕</button>
@@ -334,6 +459,21 @@
       </div>
 
       <div id="modalSpecsBody"></div>
+
+      <!-- Per-Device Private Inbox (Owner & Admin) -->
+      <div id="deviceInboxPanel" class="inbox-panel hidden">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <div>
+            <h4 style="font-size:0.92rem;font-weight:700;">💬 Nhắn tin riêng với thiết bị</h4>
+            <p class="section-sub" style="font-size:0.76rem;">Đồng bộ trực tiếp tới mục "Thông báo của tôi" &amp; màn hình chờ duyệt trên App.</p>
+          </div>
+        </div>
+        <div class="inbox-messages" id="deviceInboxMessages"></div>
+        <form id="deviceInboxForm" style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input type="text" id="deviceInboxInput" class="input-glass" style="flex:1;min-width:180px;" placeholder="Nhập tin nhắn gửi riêng tới thiết bị này..." required />
+          <button type="submit" class="btn btn-primary btn-sm">Gửi tin</button>
+        </form>
+      </div>
     </div>
   </div>
 
@@ -353,7 +493,7 @@
     </div>
   </div>
 
-  <!-- CONFIRM PERMANENT DELETE MODAL -->
+  <!-- CONFIRM ACTION MODAL -->
   <div class="modal-backdrop" id="confirmModal" aria-hidden="true">
     <div class="modal-dialog modal-sm" role="dialog" aria-modal="true">
       <div class="modal-header">
@@ -361,7 +501,7 @@
         <button type="button" class="btn btn-glass btn-icon" id="closeConfirmModalBtn" aria-label="Đóng">✕</button>
       </div>
       <p class="section-sub" style="margin-bottom:18px;color:var(--text-primary);" id="confirmModalText">
-        Thiết bị sẽ bị xóa khỏi danh sách và chuyển sang trạng thái <strong>deleted</strong>. Nếu đăng nhập lại sau này, thiết bị sẽ phải chờ Admin phê duyệt.
+        Thiết bị sẽ bị xóa khỏi danh sách và chuyển sang trạng thái <strong>deleted</strong>.
       </p>
       <div style="display:flex;justify-content:flex-end;gap:10px;">
         <button type="button" class="btn btn-glass btn-sm" id="cancelConfirmBtn">Hủy</button>
@@ -373,19 +513,49 @@
   <!-- Toast Stack -->
   <div class="toast-stack" id="toastStack" aria-live="polite"></div>
 
+  <!-- Synchronous OTA Cache Hydration (eliminates version flash on F5 reload) -->
+  <script>
+    (function hydrateOtaCacheSync() {
+      try {
+        var raw = localStorage.getItem('fcm_xter_ota_cache');
+        if (!raw) return;
+        var cfg = JSON.parse(raw);
+        var ver = cfg.latestVersion || cfg.latestVersionName || '';
+        if (ver) {
+          var vText = String(ver).indexOf('v') === 0 ? String(ver) : 'v' + ver;
+          var hEl = document.getElementById('headerAppVersion');
+          var fEl = document.getElementById('footerAppVersion');
+          var cEl = document.getElementById('heroLatestVersionChip');
+          var lEl = document.getElementById('homeLatestVerLabel');
+          if (hEl) hEl.textContent = vText;
+          if (fEl) fEl.textContent = vText;
+          if (cEl) cEl.textContent = 'Mới nhất: ' + vText;
+          if (lEl) lEl.textContent = vText;
+        }
+        var url = cfg.apkUrlAndroid14 || cfg.downloadUrl || cfg.apkUrlLegacy || '';
+        if (url) {
+          var heroDl = document.getElementById('heroDownloadApkBtn');
+          var homeDl = document.getElementById('homeDownloadApkBtn');
+          if (heroDl) { heroDl.href = url; heroDl.classList.remove('hidden'); }
+          if (homeDl) { homeDl.href = url; homeDl.classList.remove('hidden'); }
+        }
+      } catch (_) {}
+    })();
+  </script>
+
   <!-- Dynamic Squircle Favicon Renderer -->
   <script>
     (function renderSquircleFavicon() {
-      const img = new Image();
+      var img = new Image();
       img.crossOrigin = 'anonymous';
       img.onload = function () {
         try {
-          const size = 128;
-          const radius = size * 0.22;
-          const canvas = document.createElement('canvas');
+          var size = 128;
+          var radius = size * 0.22;
+          var canvas = document.createElement('canvas');
           canvas.width = size;
           canvas.height = size;
-          const ctx = canvas.getContext('2d');
+          var ctx = canvas.getContext('2d');
           ctx.beginPath();
           ctx.moveTo(radius, 0);
           ctx.lineTo(size - radius, 0);
@@ -399,17 +569,15 @@
           ctx.closePath();
           ctx.clip();
           ctx.drawImage(img, 0, 0, size, size);
-          const dataUrl = canvas.toDataURL('image/png');
-          const iconEl = document.getElementById('appFavicon');
+          var dataUrl = canvas.toDataURL('image/png');
+          var iconEl = document.getElementById('appFavicon');
           if (iconEl) iconEl.href = dataUrl;
-        } catch (_) {
-          // Fallback to pre-cropped ./favicon.png already linked in <head>
-        }
+        } catch (_) {}
       };
       img.src = './ic_launcher.png';
     })();
   </script>
 
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./js/app.js"></script>
 </body>
 </html>

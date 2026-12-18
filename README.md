@@ -1,6 +1,6 @@
 # FCM xTer — Cloud Device & OTA Web Console
 
-Static web dashboard for **`fcm-check-xter`** matching the `FCM xTer v1.2.24` Android app's iOS Liquid Glass aesthetic, powered by Firebase Web SDK v10 (Google-only Auth & Cloud Firestore) and deployable directly to GitHub Pages with zero backend server.
+Static web dashboard for **`fcm-check-xter`** matching the `FCM xTer v1.2.22` Android app's iOS Liquid Glass aesthetic, powered by Firebase Web SDK v10 (Google-only Auth & Cloud Firestore) and deployable directly to GitHub Pages with zero backend server.
 
 ## Features
 - **Liquid Glass UI & Assets**: Uses `ic_launcher.png` (rounded squircle in header + dynamic squircle browser tab `favicon.png`) and `qr_bank.png` (VietQR support modal/card).
