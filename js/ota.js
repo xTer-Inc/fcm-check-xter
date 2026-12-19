@@ -1,5 +1,6 @@
 import {
   OTA_CACHE_KEY,
+  FALLBACK_VERSION,
   db,
   state,
   $,
@@ -40,15 +41,15 @@ export function renderUpdateConfig() {
   const banner = $('updateBanner');
 
   if (!cfg) {
-    if (headerVer) headerVer.textContent = '...';
-    if (footerVer) footerVer.textContent = '...';
-    if (heroChip) heroChip.textContent = 'Đang đồng bộ phiên bản...';
+    if (headerVer) headerVer.textContent = FALLBACK_VERSION;
+    if (footerVer) footerVer.textContent = FALLBACK_VERSION;
+    if (heroChip) heroChip.textContent = `Mới nhất: ${FALLBACK_VERSION}`;
     banner?.classList.add('hidden');
     return;
   }
 
   const latestName = cfg.latestVersion || cfg.latestVersionName || '';
-  const versionText = latestName ? formatVersionLabel(latestName) : '...';
+  const versionText = latestName ? formatVersionLabel(latestName) : FALLBACK_VERSION;
   const downloadUrl = cfg.apkUrlAndroid14 || cfg.downloadUrl || cfg.apkUrlLegacy || '';
   const forceUpdate = Boolean(cfg.forceUpdate);
   const message =

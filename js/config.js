@@ -35,6 +35,7 @@ export const firebaseConfig = {
 
 export const OWNER_EMAIL = "trannguyen200829@gmail.com";
 export const OTA_CACHE_KEY = "fcm_xter_ota_cache";
+export const FALLBACK_VERSION = "v1.2.277";
 export const ACTIVE_WINDOW_MS = 10 * 60 * 1000;
 
 const app = initializeApp(firebaseConfig);
@@ -56,6 +57,7 @@ export const state = {
   accessMap: new Map(),
   adminsList: [],
   adminSearchQuery: '',
+  activeSessions: [],
   webAnnouncements: [],
   appAnnouncements: [],
   selectedDeviceId: null,

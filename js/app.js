@@ -18,7 +18,13 @@ import {
   isAdminOrOwner,
   isCurrentUserOwner
 } from './auth.js';
-import { initRouter, applyRoute, parseHashRoute, navigateTo } from './router.js';
+import { initRouter, applyRoute, parseHashRoute, navigateTo, closeNavDrawer } from './router.js';
+import {
+  startSessionTracking,
+  stopSessionTracking,
+  openSecurityModal,
+  initSessionsEvents
+} from './sessions.js';
 import {
   renderMyDevices,
   renderAdminDevices,
@@ -89,6 +95,7 @@ function setupRoleSubscriptions() {
   state.unsubscribers.push(subscribeWebAnnouncements());
 
   if (!state.user) {
+    stopSessionTracking();
     state.myDevices = [];
     state.allDevices = [];
     state.accessMap.clear();
@@ -96,6 +103,8 @@ function setupRoleSubscriptions() {
     state.appAnnouncements = [];
     return;
   }
+
+  startSessionTracking(state.user);
 
   // Current user's own devices
   const myQuery = query(collection(db, 'devices'), where('email', '==', state.user.email));
@@ -141,17 +150,24 @@ function setupRoleSubscriptions() {
     );
   }
 
-  // Owner-only admins subscription
-  if (isCurrentUserOwner()) {
+  // Admin & Owner: read admins list so role icons render in Devices table
+  if (isAdminOrOwner()) {
     state.unsubscribers.push(
       onSnapshot(
         collection(db, 'admins'),
         (snap) => {
           state.adminsList = snap.docs.map((d) => ({ _id: d.id, ...d.data() }));
-          renderAdminsList();
-          renderAdminSearchResults();
+          renderAdminDevices();
+          if (isCurrentUserOwner()) {
+            renderAdminsList();
+            renderAdminSearchResults();
+          }
         },
-        (err) => showToast(`Lỗi tải danh sách Admin: ${err.message}`, 'error')
+        (err) => {
+          if (isCurrentUserOwner()) {
+            showToast(`Lỗi tải danh sách Admin: ${err.message}`, 'error');
+          }
+        }
       )
     );
   }
@@ -161,9 +177,42 @@ function bindGlobalEvents() {
   $('googleSignInBtn')?.addEventListener('click', handleGoogleSignIn);
   $('heroGoogleSignInBtn')?.addEventListener('click', handleGoogleSignIn);
   $('drawerSignInBtn')?.addEventListener('click', handleGoogleSignIn);
-  $('signOutBtn')?.addEventListener('click', handleSignOut);
-  $('drawerSignOutBtn')?.addEventListener('click', handleSignOut);
+  $('dropdownSignOutBtn')?.addEventListener('click', () => {
+    $('profileDropdown')?.classList.add('hidden');
+    handleSignOut();
+  });
+  $('drawerSignOutBtn')?.addEventListener('click', () => {
+    closeNavDrawer();
+    handleSignOut();
+  });
   $('goToDevicesQuickBtn')?.addEventListener('click', () => navigateTo('devices'));
+
+  // Desktop profile dropdown & Security modal
+  $('profileMenuBtn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const dd = $('profileDropdown');
+    const willOpen = dd?.classList.contains('hidden');
+    dd?.classList.toggle('hidden');
+    $('profileMenuBtn')?.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+  });
+
+  $('openSecurityBtn')?.addEventListener('click', () => {
+    $('profileDropdown')?.classList.add('hidden');
+    openSecurityModal();
+  });
+
+  $('drawerUserCard')?.addEventListener('click', () => {
+    closeNavDrawer();
+    openSecurityModal();
+  });
+
+  document.addEventListener('click', (e) => {
+    const dd = $('profileDropdown');
+    if (dd && !dd.classList.contains('hidden') && !e.target.closest('.profile-menu-wrap')) {
+      dd.classList.add('hidden');
+      $('profileMenuBtn')?.setAttribute('aria-expanded', 'false');
+    }
+  });
 
   // Language switcher
   document.querySelectorAll('.lang-opt').forEach((btn) => {
@@ -215,6 +264,7 @@ function init() {
   initAdminsEvents();
   initNotificationsEvents();
   initOtaEvents();
+  initSessionsEvents();
   initRouter();
 
   initAuth(() => {

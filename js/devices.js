@@ -1,4 +1,5 @@
 import {
+  OWNER_EMAIL,
   ACTIVE_WINDOW_MS,
   db,
   state,
@@ -21,6 +22,7 @@ import {
 } from './config.js';
 import { isAdminOrOwner } from './auth.js';
 import { resolveSocName } from './socLookup.js';
+import { mapModelCodeToMarketing } from './modelLookup.js';
 
 let inboxUnsubscribe = null;
 const CHAT_RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
@@ -93,13 +95,28 @@ export function formatVersionLabel(ver) {
 
 function getDeviceDisplayModel(dev) {
   const regionModel = pickField(dev, ['deviceRegionModel', 'deviceDisplayName'], '');
-  if (regionModel) return regionModel;
+  if (regionModel) return mapModelCodeToMarketing(regionModel);
   const mfg = pickField(dev, ['manufacturer', 'brand'], '');
   const mdl = pickField(dev, ['model', 'deviceName'], '');
   if (mfg && mdl && !mdl.toLowerCase().startsWith(mfg.toLowerCase())) {
-    return `${mfg} ${mdl}`;
+    return mapModelCodeToMarketing(`${mfg} ${mdl}`);
   }
-  return mdl || mfg || 'Android Device';
+  return mapModelCodeToMarketing(mdl || mfg) || 'Android Device';
+}
+
+function getUserRoleBadgeHtml(email) {
+  const normalized = String(email || '').trim().toLowerCase();
+  if (!normalized) return '';
+  if (normalized === OWNER_EMAIL.toLowerCase()) {
+    return '<span class="badge badge-amber" style="padding:2px 7px;font-size:0.68rem;" title="Owner">👑 Owner</span>';
+  }
+  const isAdm = state.adminsList.some(
+    (adm) => String(adm.email || adm._id || '').trim().toLowerCase() === normalized
+  );
+  if (isAdm) {
+    return '<span class="badge badge-purple" style="padding:2px 7px;font-size:0.68rem;" title="Admin">🛡️ Admin</span>';
+  }
+  return '<span style="font-size:0.75rem;opacity:0.7;" title="Người dùng">👤</span>';
 }
 
 function getDeviceRom(dev) {
@@ -259,7 +276,10 @@ export function renderAdminDevices() {
             <div class="device-user-cell">
               <img src="${escapeHtml(avatar)}" alt="" class="avatar-img" onerror="this.src='./ic_launcher.png'" />
               <div>
-                <div style="font-weight:600;">${escapeHtml(displayName)}</div>
+                <div style="font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <span>${escapeHtml(displayName)}</span>
+                  ${getUserRoleBadgeHtml(email)}
+                </div>
                 <div style="font-size:0.75rem;color:var(--text-secondary);">${escapeHtml(email)}</div>
               </div>
             </div>
