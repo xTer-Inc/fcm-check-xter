@@ -58,14 +58,27 @@
     </nav>
 
     <div class="drawer-footer">
-      <div class="drawer-user-card hidden" id="drawerUserCard">
+      <div class="drawer-lang-row">
+        <span style="font-size:0.82rem;color:var(--text-secondary);font-weight:600;">Ngôn ngữ</span>
+        <div class="lang-switch" role="group" aria-label="Ngôn ngữ">
+          <button type="button" class="lang-opt active" data-lang="vi">VI</button>
+          <button type="button" class="lang-opt" data-lang="en">EN</button>
+        </div>
+      </div>
+
+      <div class="drawer-user-card hidden" id="drawerUserCard" role="button" tabindex="0" title="Cài đặt quyền riêng tư &amp; Bảo mật">
         <img id="drawerUserAvatar" class="avatar-img" src="./ic_launcher.png" alt="Avatar" />
         <div style="min-width:0;flex:1;">
           <div id="drawerUserName" style="font-size:0.86rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Người dùng</div>
-          <div id="drawerUserRole" style="font-size:0.74rem;color:#c4b5fd;">Thành viên</div>
+          <div id="drawerUserRole" style="font-size:0.74rem;color:#c4b5fd;">Thành viên • 🔒 Bảo mật</div>
         </div>
-        <button type="button" class="btn btn-glass btn-sm" id="drawerSignOutBtn">Thoát</button>
+        <span style="color:var(--text-secondary);font-size:0.85rem;">›</span>
       </div>
+
+      <button type="button" class="btn btn-danger-solid btn-sm hidden" id="drawerSignOutBtn" style="width:100%;margin-top:8px;">
+        🚪 Đăng xuất
+      </button>
+
       <button type="button" class="btn btn-primary btn-sm" id="drawerSignInBtn" style="width:100%;">
         <span data-i18n="loginGoogle">Đăng nhập Google</span>
       </button>
@@ -88,7 +101,7 @@
           <img src="./ic_launcher.png" alt="FCM xTer Logo" class="app-squircle-icon" />
           <span class="brand-title">
             <span class="brand-name">FCM xTer</span>
-            <span class="version-pill skeleton-pill" id="headerAppVersion">...</span>
+            <span class="version-pill" id="headerAppVersion">v1.2.277</span>
           </span>
         </a>
 
@@ -131,30 +144,41 @@
           </div>
         </div>
 
-        <!-- Language Switcher (VI / EN) -->
-        <div class="lang-switch" role="group" aria-label="Ngôn ngữ">
+        <!-- Language Switcher (VI / EN) - Desktop only, moved into Hamburger drawer on mobile -->
+        <div class="lang-switch hide-mobile-header" role="group" aria-label="Ngôn ngữ">
           <button type="button" class="lang-opt active" data-lang="vi">VI</button>
           <button type="button" class="lang-opt" data-lang="en">EN</button>
         </div>
 
-        <button type="button" class="btn btn-glass btn-sm hide-mobile" id="openDonateBtn">
+        <button type="button" class="btn btn-glass btn-sm hide-mobile-header" id="openDonateBtn">
           <span>💜</span> <span data-i18n="donate">Ủng hộ</span>
         </button>
 
-        <button type="button" class="btn btn-primary btn-sm" id="googleSignInBtn">
+        <button type="button" class="btn btn-primary btn-sm hide-mobile-header" id="googleSignInBtn">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"/>
           </svg>
-          <span class="hide-mobile" data-i18n="loginGoogle">Đăng nhập Google</span>
+          <span data-i18n="loginGoogle">Đăng nhập Google</span>
         </button>
 
-        <div class="user-chip hidden" id="userChip">
-          <img id="userAvatar" class="avatar-img" src="./ic_launcher.png" alt="Avatar" />
-          <div class="user-chip-info">
-            <span class="user-chip-name" id="userName">Người dùng</span>
-            <span class="user-chip-role" id="userRoleLabel">Thành viên</span>
+        <div class="profile-menu-wrap hide-mobile-header hidden" id="userChip">
+          <button type="button" class="user-chip" id="profileMenuBtn" aria-expanded="false" aria-haspopup="true">
+            <img id="userAvatar" class="avatar-img" src="./ic_launcher.png" alt="Avatar" />
+            <div class="user-chip-info">
+              <span class="user-chip-name" id="userName">Người dùng</span>
+              <span class="user-chip-role" id="userRoleLabel">Thành viên</span>
+            </div>
+            <span style="font-size:0.72rem;color:var(--text-secondary);padding-right:4px;">▾</span>
+          </button>
+
+          <div class="profile-dropdown hidden" id="profileDropdown">
+            <button type="button" class="dropdown-item" id="openSecurityBtn">
+              🔒 Cài đặt quyền riêng tư &amp; Bảo mật
+            </button>
+            <button type="button" class="dropdown-item dropdown-item-danger" id="dropdownSignOutBtn">
+              🚪 Đăng xuất
+            </button>
           </div>
-          <button type="button" class="btn btn-glass btn-sm" id="signOutBtn" title="Đăng xuất">Thoát</button>
         </div>
       </div>
     </header>
@@ -445,7 +469,7 @@
     </section>
 
     <footer class="app-footer">
-      <span>FCM xTer Cloud Dashboard • <span class="mono" id="footerAppVersion">...</span></span>
+      <span>FCM xTer Cloud Dashboard • <span class="mono" id="footerAppVersion">v1.2.277</span></span>
       <span>Powered by Firebase &amp; GitHub Pages</span>
     </footer>
   </div>
@@ -501,6 +525,20 @@
       <p style="font-weight:700;font-size:1rem;">TRAN HUNG NGUYEN</p>
       <p class="section-sub" style="margin-bottom:12px;">MB Bank • <span class="mono" style="color:#fff;">0394783249</span></p>
       <button type="button" class="btn btn-primary btn-sm" id="copyBankBtn">📋 Sao chép số tài khoản</button>
+    </div>
+  </div>
+
+  <!-- PRIVACY / SECURITY & ACTIVE SESSIONS MODAL -->
+  <div class="modal-backdrop" id="securityModal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="securityModalTitle" style="max-width:620px;">
+      <div class="modal-header">
+        <div>
+          <h3 class="section-title" id="securityModalTitle">🔒 Cài đặt quyền riêng tư &amp; Bảo mật</h3>
+          <p class="section-sub">Quản lý các phiên đăng nhập đang hoạt động của tài khoản Google này.</p>
+        </div>
+        <button type="button" class="btn btn-glass btn-icon" id="closeSecurityModalBtn" aria-label="Đóng">✕</button>
+      </div>
+      <div id="securitySessionsList" style="display:flex;flex-direction:column;gap:10px;"></div>
     </div>
   </div>
 
