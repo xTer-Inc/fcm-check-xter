@@ -215,6 +215,14 @@
   border-top: 1px solid var(--edge-light);
 }
 
+.drawer-lang-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
 .drawer-user-card {
   display: flex;
   align-items: center;
@@ -223,6 +231,13 @@
   border-radius: var(--radius-md);
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--edge-light);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.drawer-user-card:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--edge-light-strong);
 }
 
 /* Grids */
@@ -285,6 +300,12 @@
   }
   .grid-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .hide-mobile-header {
+    display: none !important;
   }
 }
 
